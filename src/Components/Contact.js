@@ -1,0 +1,27 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+
+const Contact = () => {
+    const cards = useSelector((state)=>state.card)
+    return(
+        <div>
+            {
+                cards.map(card =>{
+                    return(
+                        <div 
+                            className="ui raised very padded text container segment"
+                            style={{marginTop:'80px'}}
+                            key={card.id}
+                        >
+                            <Link to={`/${card.name}`} className="ui header">{card.name}</Link>
+                            <p>{card.body}</p>
+                        </div>
+                    )
+                })
+            }
+        </div>
+    )
+}
+
+export default Contact
